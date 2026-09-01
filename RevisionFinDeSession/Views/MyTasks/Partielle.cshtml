@@ -1,0 +1,9 @@
+﻿@model RevisionFinDeSession.Models.MyTask
+
+<div>
+    <b>@Html.DisplayNameFor(model => model.Name)</b> : @Html.DisplayFor(model => model.Name)
+    <br />
+    <b>@Html.DisplayNameFor(model => model.Comments)</b> :
+    <br />
+    <textarea style="height:200px;width:100%;" disabled>@Html.DisplayFor(model => model.Comments)</textarea>
+</div>

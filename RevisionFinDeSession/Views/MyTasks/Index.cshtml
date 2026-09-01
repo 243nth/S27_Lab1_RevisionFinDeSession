@@ -1,0 +1,88 @@
+﻿@model IEnumerable<RevisionFinDeSession.Models.MyTask>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+@section Scripts{
+    <script>
+        // TODO: Mettre la couleur de fond des lignes <tr> du tableau en gris plus ou moins foncé
+        // #D3D3D3 pour les lignes impaires
+        // #E4E4E4 pour les lignes paires
+
+
+
+        // TODO: Ajouter un appel AJAX de type get pour compléter une tâche lorsque l'on clique sur le bouton Complete
+        // TODO: Il faut également retirer le bouton Complete et le remplacer par la date de complétion de la tâche
+        // Note: La date de complétion doit être affichée en format court et en gras. La méthode toLocaleDateString() de la classe Date va être utile.
+
+
+
+        // TODO: Ajouter un appel AJAX de type get pour effacer une tâche lorsque l'on clique sur le bouton Delete
+        // Note: Il faut également retirer le <tr> de la table
+        // Note: maintenant que l'on retire un élément, il faudrait mettre à jour notre alternance de couleur pour nos lignes!
+
+     
+    </script>
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">@Locals["Create New"]</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+            <th>
+                @Locals["IsDone"]
+            </th>
+            <!-- TODO: Ajouter une colonne pour afficher le nom du projet -->
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Name)
+                </td>
+                <td>
+                    @if (item.CompletionDate != null)
+                    {
+                        <b>@item.CompletionDate?.ToShortDateString()</b>
+                        
+                    }
+                    else
+                    {
+                        <button type="button" class="btn btn-primary complete" taskId="@item.Id">@Locals["Complete"]</button>
+                    }
+
+                </td>
+                <!-- TODO: Ajouter une colonne pour afficher le nom du projet -->
+                <td>
+                    <button type="button" class="btn btn-primary details" taskId="@item.Id">@Locals["Details"]</button>
+                    <button type="button" class="btn btn-danger delete" taskId="@item.Id">@Locals["Delete"]</button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div id="showmodal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document" style="background-color:white">
+        <div class="modal-header">
+            <h4 class="modal-title" id="myModalLabel">@Locals["DetailsTitle"]</h4>
+        </div>
+        <div class="container mt-3">
+            <div id="content"></div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Locals["Close"]</button>
+        </div>
+    </div>
+</div>
