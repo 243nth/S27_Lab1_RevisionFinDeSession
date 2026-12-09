@@ -18,13 +18,16 @@ namespace RevisionFinDeSession.Controllers
         // GET: Taches
         public async Task<IActionResult> Index()
         {
-            var myTasks = await _context.MyTasks.ToListAsync();
+            var myTasks = await _context.MyTasks.Include(d=>d.Project).ToListAsync();
+
             return View(myTasks);
         }
 
         // GET: Taches/Create
         public IActionResult Create()
         {
+          ViewBag.Projects = new SelectList(_context.Projects.ToList(), "Id", "Name");//Ajout d'un select list dans le get 
+
             return View();
         }
 
@@ -35,12 +38,16 @@ namespace RevisionFinDeSession.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(MyTask tache)
         {
+
+           
             if (ModelState.IsValid)
             {
                 _context.Add(tache);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
+            ViewBag.Projects = new SelectList(_context.Projects.ToList(), "Id", "Name");//Vérifie le DB Context sinon ça ne marchera pas si il est vide il faut rajouter des données..
+            
             return View(tache);
         }
 
@@ -50,8 +57,10 @@ namespace RevisionFinDeSession.Controllers
         }
 
         // TODO: Ajouter une méthode Complete pour marquer une tâche comme complétée et retourner un JsonResult
-        
+       
+
         // TODO: Ajouter une méthode Delete pour supprimer une tâche
+
         
         
     }
