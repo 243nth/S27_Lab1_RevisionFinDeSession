@@ -8,8 +8,8 @@ namespace RevisionFinDeSession.ViewModels
         public Project Project { get; set; }
 
         [DisplayName("NbCompletedTasks")]
-        public int NbCompletedTasks { get; set; }
+        public int ?NbCompletedTasks { get; set; }
         [DisplayName("NbUncompletedTasks")]
-        public int NbUncompletedTasks { get; set; }
+        public int ?NbUncompletedTasks { get; set; }
     }
 }

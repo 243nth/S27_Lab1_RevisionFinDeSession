@@ -47,13 +47,12 @@
         // Sinon "/MyTasks/Delete5" -> 404.
         function Supprimer(bouton, id)
         {
-            $.get("/MyTasks/Delete/"+id,function(reponse){
-                if(reponse===true)
-                {
+            $.get("/MyTasks/Delete/"+id,function(){
+            
 
                 $(bouton).closest("tr").remove();
                 ColorerLigne();
-                }
+                
             });
         }
 
