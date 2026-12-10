@@ -9,18 +9,54 @@
         // TODO: Mettre la couleur de fond des lignes <tr> du tableau en gris plus ou moins foncé
         // #D3D3D3 pour les lignes impaires
         // #E4E4E4 pour les lignes paires
+        function ColorerLigne()
+        {
+            $("tbody tr").each(function(index)
+            {
+                if(index===0)
+                {
+                    $(this).css("background","#D3D3D3")
+                }
+                else
+                {
+                   $(this).css("background-color", "#E4E4E4");
+                }
 
+
+            });
+          
+        }  ColorerLigne();// apppelle a l'extérieur...
 
 
         // TODO: Ajouter un appel AJAX de type get pour compléter une tâche lorsque l'on clique sur le bouton Complete
         // TODO: Il faut également retirer le bouton Complete et le remplacer par la date de complétion de la tâche
         // Note: La date de complétion doit être affichée en format court et en gras. La méthode toLocaleDateString() de la classe Date va être utile.
-
+                   function completer(bouton, id) {
+            $.get("/MyTasks/Complete/" + id, function (date) {
+                var dateCourte = new Date(date).toLocaleDateString();
+                $(bouton).replaceWith( dateCourte );
+            });
+        }
 
 
         // TODO: Ajouter un appel AJAX de type get pour effacer une tâche lorsque l'on clique sur le bouton Delete
         // Note: Il faut également retirer le <tr> de la table
         // Note: maintenant que l'on retire un élément, il faudrait mettre à jour notre alternance de couleur pour nos lignes!
+              
+        // URL AJAX : toujours un "/" avant l'id -> "/MyTasks/Delete/" + id
+        // Sinon "/MyTasks/Delete5" -> 404.
+        function Supprimer(bouton, id)
+        {
+            $.get("/MyTasks/Delete/"+id,function(reponse){
+                if(reponse===true)
+                {
+
+                $(bouton).closest("tr").remove();
+                ColorerLigne();
+                }
+            });
+        }
+
 
      
     </script>
@@ -52,7 +88,7 @@
                 <td>
                     @Html.DisplayFor(modelItem => item.Name)
                 </td>
-                <td>
+                <td>b
                     @if (item.CompletionDate != null)
                     {
                         <b>@item.CompletionDate?.ToShortDateString()</b>
@@ -60,15 +96,15 @@
                     }
                     else
                     {
-                        <button type="button" class="btn btn-primary complete" taskId="@item.Id">@Locals["Complete"]</button>
+                        <button type="button" class="btn btn-primary complete" onclick="completer(this, @item.Id)" taskId="@item.Id">@Locals["Complete"]</button>
                     }
 
                 </td>
                 <!-- TODO: Ajouter une colonne pour afficher le nom du projet -->
-                @Html.DisplayFor(modelItem => item.Project.Name)  @*Montrer le nom du projet.*@
-                <td>
+                <td>@Html.DisplayFor(modelItem => item.Project.Name)  @*Montrer le nom du projet.*@</td>
+                    <td>
                     <button type="button" class="btn btn-primary details" taskId="@item.Id">@Locals["Details"]</button>
-                    <button type="button" class="btn btn-danger delete" taskId="@item.Id">@Locals["Delete"]</button>
+                    <button type="button" onclick="Supprimer(this,@item.Id)" class="btn btn-danger delete" taskId="@item.Id">@Locals["Delete"]</button>
                 </td>
             </tr>
         }

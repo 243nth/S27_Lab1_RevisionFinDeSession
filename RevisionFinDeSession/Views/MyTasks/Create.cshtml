@@ -23,16 +23,15 @@
                 <span asp-validation-for="Comments" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <input type="submit" value="@Locals["Create"]" class="btn btn-primary"/>
-
-                <label>Projets</label>@*j'ajoute mon select liste içi*@
-                <select asp-for="ProjectId"
-                        asp-items="ViewBag.Projects"
-                        class="form-control">
-                    <option value="value">Choisir un projet</option>
-            </select>
+                <input type="submit" value="@Locals["Create"]" asp-action="Create" class="btn btn-primary"/>@*N'oublie pas de rajouter l'action que le bouton doit faire.*@
 
             </div>
+            <label>Projets</label>@*j'ajoute mon select liste içi*@
+            <select asp-for="ProjectId"
+                    asp-items="ViewBag.Projects"
+                    class="form-control">
+                <option value="">Choisir un projet</option>@* le option value doit être vide.*@
+            </select>
         </form>
     </div>
 </div>
