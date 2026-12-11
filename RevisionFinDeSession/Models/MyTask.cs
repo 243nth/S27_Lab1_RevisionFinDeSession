@@ -7,14 +7,24 @@ namespace RevisionFinDeSession.Models
     public class MyTask
     {
         public int Id { get; set; }
-        [StringLength(64,MinimumLength =4)]
+
+        [StringLength(64,MinimumLength =4,ErrorMessage = "NameLength")]// n'oublie pas de mettre ton error message qui te sert de clé dans ton Fichier ressource.
+        [DisplayName("Name")]
+       [Required(ErrorMessage = "NameRequired")]
         public string Name { get; set; }
-        [StringLength(1024,MinimumLength =10)]
+
+        [StringLength(1024,MinimumLength =10,ErrorMessage ="CommentsLength")]
+        [DisplayName("Comments")]
+       [Required(ErrorMessage = "NameRequired")]
         public string Comments { get; set; }
 
+
+        [DisplayName("CompletionDate")]
+        
         public DateTime? CompletionDate { get; set; }
 
         public int ProjectId { get; set; }
+        [DisplayName("Project")]//Toujours mettre le display name pour la traduction...
         public Project ?Project { get; set; }// NOTE D'EXAMEN : le "?" sur les propriétés de navigation
                                              //
                                              // Avec <Nullable>enable</Nullable> (.csproj), une propriété de type référence
